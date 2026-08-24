@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakistan Map - Pure HTML</title>
+</head>
+<body style="background-color: lightblue; text-align: center; font-family: Arial, sans-serif; margin: 0; padding: 0;">
+
+    <!-- Navigation Header -->
+    <div style="background-color: #2c3e50; height: 40px;">
+        <h2 style="padding-top: 5px; color: white; margin: 0;">
+            Pakistan Map
+        </h2>
+    </div>
+
+    <h1 style="margin-top: 20px; color: #2c3e50;">
+        Interactive Map of Pakistan
+    </h1>
+    
+    <p style="margin-top: 10px; color: #34495e;">
+        Click on any province to open its about page.
+    </p>
+
+    <!-- Image Map Container using standard HTML usemap -->
+    <div style="margin-top: 20px;">
+        <!-- The 'usemap' attribute links the image to the <map> element below -->
+        <img src="map.avif" alt="Pakistan Map" usemap="#pakistan-map" style="width: 500px; height: auto; border: 2px solid black; border-radius: 8px;">
+        
+        <!-- Defining the clickable coordinate areas -->
+        <map name="pakistan-map">
+            <!-- Shape can be 'rect' (rectangle), 'circle', or 'poly' (polygon) -->
+            <!-- coords take pixel values: x1, y1, x2, y2 for rectangles -->
+            <area shape="rect" coords="350,50,450,100" href="./gilgit.html" alt="Gilgit Baltistan" title="Gilgit Baltistan">
+            <area shape="rect" coords="280,100,380,180" href="./kpk.html" alt="KPK" title="KPK">
+            <area shape="rect" coords="250,190,370,310" href="./punjab.html" alt="Punjab" title="Punjab">
+            <area shape="rect" coords="170,320,260,430" href="./sindh.html" alt="Sindh" title="Sindh">
+            <area shape="rect" coords="50,230,200,350" href="./balochistan.html" alt="Balochistan" title="Balochistan">
+        </map>
+    </div>
+
+</body>
+</html>

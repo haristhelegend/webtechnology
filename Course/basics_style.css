@@ -1,0 +1,32 @@
+.subscribe-button {
+background-color: rgb(200, 0, 0);
+color: white;
+height: 30px;
+width: 103px;
+border: none;
+border-radius: 2px;
+margin: 2px;
+cursor: pointer;
+}
+
+.join-button {
+background-color:white;
+color: rgb(39, 39, 255);
+height: 30px;
+width: 103px;
+border: 2px solid rgb(39, 39, 255);
+border-radius: 2px;
+margin: 2px;
+cursor: pointer;
+}
+
+.tweet-button {
+background-color: rgb(34, 66, 245);
+color: white;
+height: 30px;
+width: 103px;
+border: none;
+border-radius: 30px;
+margin: 2px;
+cursor: pointer;
+}

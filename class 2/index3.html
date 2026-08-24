@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Table with Borders</title>
+    <style>
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse; /* Combines double borders into a single border */
+            font-family: Arial, sans-serif;
+            margin: 20px 0;
+        }
+
+        /* Border for Headers and Data Cells */
+        th, td {
+            border: 1px solid #333333; /* Dark gray border */
+            padding: 12px;
+            text-align: left;
+        }
+
+        /* Header Background Color */
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        /* Optional: Zebra Striping for Alternate Rows */
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Employee List</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Role</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>101</td>
+                <td>Jane Doe</td>
+                <td>Engineering</td>
+                <td>Software Engineer</td>
+            </tr>
+            <tr>
+                <td>102</td>
+                <td>John Smith</td>
+                <td>Marketing</td>
+                <td>SEO Specialist</td>
+            </tr>
+            <tr>
+                <td>103</td>
+                <td>Alex Johnson</td>
+                <td>Design</td>
+                <td>UI/UX Designer</td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Harry's Site</title>
+<style>
+  :root{
+    --teal:#2ba6b0;
+    --dark-teal:#1f8890;
+    --brown-dark:#2b241f;
+    --brown-med:#3a322b;
+    --cream:#f2e9d8;
+    --gold:#e8a83c;
+    --gold-dark:#c98f2e;
+    --text-light:#e9e2d3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI', Arial, sans-serif;
+    background:var(--cream);
+    color:#4a4038;
+  }
+  a{text-decoration:none;color:inherit;}
+  .wrap{max-width:1000px;margin:0 auto;}
+
+  /* HEADER */
+  header.top{
+    background:linear-gradient(to bottom, #f4c15b, #e0972f);
+    padding:20px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  header.top h1{
+    color:#fff;
+    font-size:22px;
+    letter-spacing:2px;
+    font-weight:600;
+  }
+  .socials{display:flex;gap:8px;}
+  .socials span{
+    width:30px;height:30px;background:#fff;border-radius:3px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;color:#333;font-weight:bold;
+  }
+
+  /* NAV */
+  nav{
+    background:var(--brown-dark);
+    padding:14px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:4px solid var(--gold-dark);
+  }
+  nav ul{list-style:none;display:flex;gap:28px;}
+  nav ul li a{
+    color:var(--text-light);
+    font-size:13px;
+    letter-spacing:1px;
+    font-weight:600;
+    text-transform:uppercase;
+  }
+  nav ul li a.active{color:var(--teal);}
+  .search-box{display:flex;align-items:center;gap:8px;}
+  .search-box span{color:var(--text-light);font-size:13px;font-weight:600;letter-spacing:1px;}
+  .search-box input{
+    padding:6px 10px;border:none;width:150px;background:var(--cream);
+  }
+  .search-box button{
+    background:var(--teal);border:none;color:#fff;padding:7px 12px;cursor:pointer;
+  }
+
+  /* HERO */
+  .hero-section{
+    background:var(--brown-med);
+    padding:20px;
+  }
+  .hero-inner{
+    background:var(--brown-dark);
+    display:flex;
+    justify-content:space-between;
+    padding:30px 40px;
+    position:relative;
+    gap:20px;
+  }
+  .hero-text{max-width:480px;}
+  .hero-text h2{
+    color:var(--teal);
+    font-size:20px;
+    letter-spacing:1px;
+    margin-bottom:14px;
+    text-transform:uppercase;
+  }
+  .hero-text p{
+    color:#c9c0b3;
+    font-size:13px;
+    line-height:1.6;
+    margin-bottom:20px;
+  }
+  .btn-row{display:flex;gap:10px;}
+  .btn{
+    background:linear-gradient(to bottom,#f0b94f,#dc9328);
+    color:#4a3410;
+    padding:10px 18px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1px;
+    border-radius:3px;
+    border:1px solid #b87a1f;
+    cursor:pointer;
+  }
+  .hero-images{
+    position:relative;
+    width:220px;
+    flex-shrink:0;
+  }
+  .hero-images img{
+    width:200px;
+    height:190px;
+    object-fit:cover;
+    border:6px solid #fff;
+    position:absolute;
+    box-shadow:0 4px 10px rgba(0,0,0,.4);
+  }
+  .hero-images img.back{
+    top:-15px; right:0;
+    transform:rotate(4deg);
+  }
+  .hero-images img.front{
+    top:15px; right:35px;
+    transform:rotate(-3deg);
+  }
+  .breadcrumb{
+    background:var(--teal);
+    color:#e8f6f7;
+    font-size:12px;
+    padding:8px 20px;
+    margin:0 20px 20px 20px;
+  }
+  .breadcrumb b{color:#fff;}
+
+  /* MAIN CONTENT */
+  .main-content{
+    display:flex;
+    gap:30px;
+    padding:30px 20px;
+    max-width:960px;
+    margin:0 auto;
+  }
+  .content-left{flex:2;}
+  .content-right{flex:1;}
+
+  h3.section-title{
+    color:var(--teal);
+    font-size:17px;
+    letter-spacing:1px;
+    margin-bottom:18px;
+    text-transform:uppercase;
+  }
+
+  .blog-post{margin-bottom:36px;}
+  .blog-post h4{
+    font-size:19px;
+    color:#3a322b;
+    margin-bottom:4px;
+  }
+  .blog-post .meta{
+    font-size:11px;
+    color:var(--gold-dark);
+    font-style:italic;
+    margin-bottom:10px;
+  }
+  .blog-post img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    margin-bottom:10px;
+  }
+  .blog-post p{
+    font-size:13px;
+    line-height:1.6;
+    color:#5c5248;
+  }
+  .blog-post p a{color:var(--teal);font-weight:600;}
+
+  .btn-dark{
+    display:inline-block;
+    background:var(--brown-dark);
+    color:var(--text-light);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:1px;
+    padding:10px 20px;
+    margin-top:10px;
+  }
+
+  /* SIDEBAR */
+  .tabs{display:flex;}
+  .tabs div{
+    flex:1;
+    text-align:center;
+    padding:10px 0;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.5px;
+    background:var(--brown-med);
+    color:#cfc7ba;
+  }
+  .tabs div.active{background:var(--teal);color:#fff;}
+  .tab-content{
+    background:var(--teal);
+    padding:16px;
+    color:#eafcfd;
+    font-size:12px;
+    line-height:1.6;
+  }
+  .tab-content .comment{margin-bottom:14px;}
+  .tab-content .comment b{color:#fff;}
+  .tab-content .comment em{display:block;color:#d7f3f5;font-size:11px;margin-top:3px;}
+
+  .sidebar-widget{margin-top:30px;}
+  .sidebar-widget img.wide{
+    width:100%;height:110px;object-fit:cover;margin-bottom:10px;border:4px solid var(--gold);
+  }
+  .sidebar-widget p{font-size:12px;line-height:1.6;color:#5c5248;}
+  .sidebar-widget p a{color:var(--teal);font-weight:600;}
+
+  .sponsors{display:flex;gap:12px;margin-top:14px;}
+  .sponsor-box{
+    flex:1;
+    background:#1c1a17;
+    border:3px solid var(--gold);
+    padding:12px;
+    text-align:center;
+    color:#fff;
+    font-size:11px;
+    position:relative;
+  }
+  .sponsor-box .ribbon{
+    position:absolute;top:0;right:0;
+    background:var(--teal);
+    font-size:9px;
+    padding:2px 6px;
+  }
+  .sponsor-box .icon{
+    width:34px;height:34px;background:var(--gold);border-radius:50%;
+    margin:6px auto 10px;
+  }
+
+  /* BOTTOM SECTION */
+  .bottom-section{
+    background:var(--brown-dark);
+    padding:36px 20px;
+  }
+  .bottom-inner{
+    max-width:960px;
+    margin:0 auto;
+    display:flex;
+    gap:36px;
+  }
+  .bottom-col{flex:1;}
+  .bottom-col h3{
+    color:var(--teal);
+    font-size:15px;
+    letter-spacing:1px;
+    margin-bottom:18px;
+    text-transform:uppercase;
+  }
+
+  /* Quote form */
+  .form-row{display:flex;gap:8px;margin-bottom:8px;}
+  .form-row input, .bottom-col textarea, .bottom-col input.full{
+    background:var(--cream);
+    border:none;
+    padding:9px 10px;
+    font-size:12px;
+    color:#4a4038;
+    width:100%;
+  }
+  .form-row input{flex:1;}
+  .bottom-col textarea{height:70px;resize:none;margin-bottom:8px;}
+  .bottom-col input.full{margin-bottom:14px;}
+  .submit-btn{
+    background:linear-gradient(to bottom,#f0b94f,#dc9328);
+    border:none;
+    color:#4a3410;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1px;
+    padding:10px 26px;
+    cursor:pointer;
+  }
+
+  /* Recent projects grid */
+  .project-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin-bottom:16px;
+  }
+  .project-grid div{
+    height:70px;
+    background-size:cover;
+    background-position:center;
+    border:1px solid #55483a;
+  }
+  .p1{background:#c9a227 url('') center/cover;}
+  .p2{background:#2c8f8f;}
+  .p3{background:#e9e2d3;color:#333;font-size:10px;display:flex;align-items:center;justify-content:center;text-align:center;}
+  .p4{background:#111;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700;}
+
+  /* twitter */
+  .tweet{font-size:12px;line-height:1.6;color:#cfc7ba;margin-bottom:14px;}
+  .tweet .time{display:block;color:var(--teal);font-size:11px;font-style:italic;margin-top:2px;}
+
+  footer.bottom-bar{
+    background:var(--teal);
+    color:#e8f6f7;
+    font-size:12px;
+    padding:14px 30px;
+    display:flex;
+    justify-content:space-between;
+  }
+  footer.bottom-bar a{margin-left:10px;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>Harry's Site</h1>
+  <div class="socials">
+    <span>f</span><span>D</span><span>t</span><span>fl</span>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a class="active" href="#">Home</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Portfolio</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="search-box">
+    <span>SEARCH</span>
+    <input type="text">
+    <button>&#128269;</button>
+  </div>
+</nav>
+
+<div class="hero-section">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h2>Welcome to our site</h2>
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
+        eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+        enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+        labore et dolore magna aliqua. Some text goes here...
+      </p>
+      <div class="btn-row">
+        <button class="btn">LEARN MORE</button>
+        <button class="btn">OUR WORK</button>
+      </div>
+    </div>
+    <div class="hero-images">
+      <img class="back" src="https://images.unsplash.com/photo-1618172193622-ae2d025f4032?w=300" alt="">
+      <img class="front" src="https://images.unsplash.com/photo-1614851099175-e5b30eb6f696?w=300" alt="">
+    </div>
+  </div>
+  <div class="breadcrumb">You're here: <b>Home</b> &gt; Welcome...</div>
+</div>
+
+<div class="main-content">
+  <div class="content-left">
+    <h3 class="section-title">From the Blog</h3>
+
+    <div class="blog-post">
+      <h4>Blog Post Name Here</h4>
+      <div class="meta">December 7th 2010 | 10 comments</div>
+      <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600" alt="">
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
+        eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
+        ad minim veniam, quis nostrud exercitation. This is an example of a
+        short description of a blog post. <a href="#">Continue Reading...</a>
+      </p>
+    </div>
+
+    <div class="blog-post">
+      <h4>Another Blog Post Here That Has a Slightly Longer Title.</h4>
+      <div class="meta">May 1st 2010 | No Comments</div>
+      <img src="https://images.unsplash.com/photo-1495364141860-b0d03eccd065?w=600" alt="">
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
+        eiusmod tempor incididunt ut labore et dolore magna aliqua. This is
+        an example of a short description of a blog post.
+        <a href="#">Continue Reading...</a>
+      </p>
+    </div>
+
+    <a class="btn-dark" href="#">THE BLOG</a>
+  </div>
+
+  <div class="content-right">
+    <div class="tabs">
+      <div class="active">Comments</div>
+      <div>Categories</div>
+      <div>Archives</div>
+    </div>
+    <div class="tab-content">
+      <div class="comment">
+        Lorem ipsum dolor sit amet. This is an example of a twp-line comment. And that's it"
+        <em>POSTED BY: Someone ON Photoshop Tutorial</em>
+      </div>
+      <div class="comment">
+        Lorem ipsum dolor sit amet. This is an example of a twp-line comment. And that's it"
+        <em>POSTED BY: Someone ON Photoshop Tutorial</em>
+      </div>
+    </div>
+
+    <div class="sidebar-widget">
+      <h3 class="section-title" style="font-size:15px;">Who We Are</h3>
+      <img class="wide" src="https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?w=500" alt="">
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+        Ut enim ad minim veniam, quis ipsum dolor. Websites interface
+        designer, ipsum. <a href="#">Read more...</a>
+      </p>
+    </div>
+
+    <div class="sidebar-widget">
+      <h3 class="section-title" style="font-size:15px;">Sponsors</h3>
+      <div class="sponsors">
+        <div class="sponsor-box">
+          <span class="ribbon">Best!</span>
+          <div class="icon"></div>
+          GraphicRiver<br>Photoshop, Vectors &amp; Icons
+        </div>
+        <div class="sponsor-box">
+          <div class="icon"></div>
+          themeforest<br>Site Templates and Themes
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-section">
+  <div class="bottom-inner">
+    <div class="bottom-col">
+      <h3>Get a Free Quote</h3>
+      <div class="form-row">
+        <input type="text" placeholder="Your name">
+        <input type="text" placeholder="Your email">
+      </div>
+      <textarea placeholder="Your project details"></textarea>
+      <input class="full" type="text" placeholder="Your timescale">
+      <button class="submit-btn">SUBMIT!</button>
+    </div>
+
+    <div class="bottom-col">
+      <h3>Recent Projects</h3>
+      <div class="project-grid">
+        <div class="p1"></div>
+        <div class="p2"></div>
+        <div class="p3">Count Down<br>3 15 22 50</div>
+        <div class="p4">BRILLANTE</div>
+      </div>
+      <a class="btn-dark" href="#">PORTFOLIO</a>
+    </div>
+
+    <div class="bottom-col">
+      <h3>Twitter Stream</h3>
+      <div class="tweet">
+        Lorem ipsum dolor sit amet, consectetur adipisicing elit tweet lorem ipsum lorem.
+        <span class="time">5 hours ago, via TweetDeck</span>
+      </div>
+      <div class="tweet">
+        2 days ago, in reply to @MahmoudKhaled
+        <span class="time">2 days ago, in reply to @MahmoudKhaled</span>
+      </div>
+      <div class="tweet">
+        <span class="time">1 year ago, via Web.</span>
+      </div>
+      <a class="btn-dark" href="#">FOLLOW US</a>
+    </div>
+  </div>
+</div>
+
+<footer class="bottom-bar">
+  <span>Copyright '10 &mdash; Harry's Site &mdash; All rights reserved</span>
+  <span><a href="#">Home</a> | <a href="#">About</a> | <a href="#">Portfolio</a> | <a href="#">Blog</a> | <a href="#">Contact</a></span>
+</footer>
+
+</body>
+</html>

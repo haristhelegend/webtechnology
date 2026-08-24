@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student ID Cards</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap');
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    padding:48px 24px;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(0,0,0,0.04), transparent 40%),
+      #eae6dc;
+    font-family:'Libre Franklin', Arial, sans-serif;
+    display:flex;
+    flex-wrap:wrap;
+    gap:40px;
+    justify-content:center;
+  }
+
+  .card{
+    width:410px;
+    background:var(--paper, #fdfdfb);
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 14px 34px rgba(0,0,0,0.22), 0 2px 6px rgba(0,0,0,0.08);
+    position:relative;
+  }
+
+  .card-top{ height:10px; }
+
+  .header{
+    padding:18px 20px 8px;
+    text-align:center;
+    position:relative;
+  }
+  .header .uni{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:2.5px;
+    margin:0;
+    text-transform:uppercase;
+    opacity:.72;
+  }
+  .header .campus{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:20px;
+    margin:4px 0 2px;
+    letter-spacing:.2px;
+  }
+  .header .dept{
+    font-weight:600;
+    font-size:12.5px;
+    margin:0;
+    letter-spacing:.3px;
+    opacity:.75;
+  }
+
+  .ribbon{
+    text-align:center;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    letter-spacing:2px;
+    font-size:12px;
+    padding:8px 0;
+    color:#fff;
+    text-transform:uppercase;
+  }
+
+  .logos{
+    position:absolute;
+    top:16px;
+    right:18px;
+    display:flex;
+    gap:8px;
+  }
+  .logo-circle{
+    width:40px;height:40px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    border:2px solid rgba(255,255,255,0.85);
+    box-shadow:0 2px 6px rgba(0,0,0,0.18);
+    overflow:hidden;
+    background:#fff;
+  }
+  .logo-circle img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+  }
+
+  .body{
+    display:flex;
+    padding:18px 20px 20px;
+    gap:16px;
+  }
+  .photo-wrap{ flex-shrink:0; }
+  .photo{
+    width:118px;
+    height:148px;
+    border-radius:8px;
+    object-fit:cover;
+    display:block;
+    border:3px solid #fff;
+    box-shadow:0 3px 10px rgba(0,0,0,0.25);
+  }
+  .info{ flex:1; padding-top:2px; }
+  .name{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:19px;
+    font-weight:700;
+    margin:0 0 10px;
+    letter-spacing:.2px;
+    line-height:1.15;
+  }
+  .row{ margin-bottom:9px; }
+  .label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:9.5px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.8px;
+    margin:0;
+    opacity:.65;
+  }
+  .value{
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--ink, #1a1a1a);
+    margin:2px 0 0;
+    letter-spacing:.1px;
+  }
+  .grid2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px 12px;
+  }
+  .footer-strip{
+    height:9px;
+    display:flex;
+  }
+  .footer-strip span{ flex:1; }
+
+  /* ============================================================
+     THEME 1 — "Verdigris Ledger" (Muhammad Haris)
+     Deep botanical green + aged copper, agricultural ledger feel.
+  ============================================================ */
+  .t1{ --paper:#f7f5ef; --ink:#20301f; }
+  .t1 .card-top{background:linear-gradient(90deg,#1f4d2c,#3c7a4a 50%,#8a6a2f);}
+  .t1 .header{background:#f7f5ef;}
+  .t1 .uni{color:#5c7a52;}
+  .t1 .campus{color:#1f4d2c;}
+  .t1 .dept{color:#6b5a34;}
+  .t1 .ribbon{background:#1f4d2c;}
+  .t1 .name{color:#1f4d2c;}
+  .t1 .label{color:#8a6a2f;}
+  .t1 .value{color:#20301f;}
+  .t1 .logo-circle{border-color:#e8e2d0;}
+  .t1 .photo{border-color:#f7f5ef; box-shadow:0 3px 10px rgba(31,77,44,0.3);}
+  .t1 .footer-strip span:nth-child(1){background:#1f4d2c;}
+  .t1 .footer-strip span:nth-child(2){background:#8a6a2f;}
+  .t1 .footer-strip span:nth-child(3){background:#3c7a4a;}
+
+  /* ============================================================
+     THEME 2 — "Tidal Ink" (Muhammad Huzaifa)
+     Prussian blue + warm sand, nautical chart aesthetic.
+  ============================================================ */
+  .t2{ --paper:#f4f1e8; --ink:#0f2a3d; }
+  .t2 .card-top{background:linear-gradient(90deg,#0b3552,#0f5c82);}
+  .t2 .header{background:#f4f1e8;}
+  .t2 .uni{color:#3d6d8a;}
+  .t2 .campus{color:#0b3552;}
+  .t2 .dept{color:#8a6a3a;}
+  .t2 .ribbon{background:#c17a3a;}
+  .t2 .name{color:#0b3552;}
+  .t2 .label{color:#c17a3a;}
+  .t2 .value{color:#0f2a3d;}
+  .t2 .logo-circle{border-color:#e5ddc8;}
+  .t2 .photo{border-color:#f4f1e8; box-shadow:0 3px 10px rgba(11,53,82,0.3);}
+  .t2 .footer-strip span:nth-child(1){background:#0b3552;}
+  .t2 .footer-strip span:nth-child(2){background:#c17a3a;}
+  .t2 .footer-strip span:nth-child(3){background:#0f5c82;}
+
+  /* ============================================================
+     THEME 3 — "Circuit Slate" (Mudassir Ali)
+     Charcoal + acid amber, dark technical-schematic feel.
+  ============================================================ */
+  .t3{ --paper:#181a1c; --ink:#eceae4; }
+  .t3 .card{ border:1px solid #2b2e31; }
+  .t3 .card-top{background:linear-gradient(90deg,#e0a526,#c9c9c9 90%);}
+  .t3 .header{background:#181a1c;}
+  .t3 .uni{color:#8a8d90;}
+  .t3 .campus{color:#e0a526;}
+  .t3 .dept{color:#a8abaf;}
+  .t3 .ribbon{background:#232629; color:#e0a526;}
+  .t3 .name{color:#f2f0ea;}
+  .t3 .label{color:#e0a526;}
+  .t3 .value{color:#eceae4;}
+  .t3 .logo-circle{border-color:#3a3d40; background:#232629;}
+  .t3 .photo{border-color:#232629; box-shadow:0 3px 12px rgba(224,165,38,0.18);}
+  .t3 .footer-strip span:nth-child(1){background:#e0a526;}
+  .t3 .footer-strip span:nth-child(2){background:#4a4d50;}
+  .t3 .footer-strip span:nth-child(3){background:#8a8d90;}
+
+  /* ============================================================
+     THEME 4 — "Orchid Folio" (Abdul Salam)
+     Plum + antique rose, arts-department stationery feel.
+  ============================================================ */
+  .t4{ --paper:#f8f2f4; --ink:#3a1f38; }
+  .t4 .card-top{background:linear-gradient(90deg,#5c2a56,#a85f8f);}
+  .t4 .header{background:#f8f2f4;}
+  .t4 .uni{color:#9a6a8f;}
+  .t4 .campus{color:#5c2a56;}
+  .t4 .dept{color:#7a4a68;}
+  .t4 .ribbon{background:#a85f8f;}
+  .t4 .name{color:#5c2a56;}
+  .t4 .label{color:#a85f8f;}
+  .t4 .value{color:#3a1f38;}
+  .t4 .logo-circle{border-color:#ecdde6;}
+  .t4 .photo{border-color:#f8f2f4; box-shadow:0 3px 10px rgba(92,42,86,0.28);}
+  .t4 .footer-strip span:nth-child(1){background:#5c2a56;}
+  .t4 .footer-strip span:nth-child(2){background:#a85f8f;}
+  .t4 .footer-strip span:nth-child(3){background:#c98ac9;}
+
+  /* ============================================================
+     THEME 5 — "Harvest Clay" (Muhammad Rashid)
+     Terracotta + olive, warm agrarian palette.
+  ============================================================ */
+  .t5{ --paper:#f9f2e8; --ink:#3d2718; }
+  .t5 .card-top{background:linear-gradient(90deg,#a8461f,#6b7a3a);}
+  .t5 .header{background:#f9f2e8;}
+  .t5 .uni{color:#9a7a4a;}
+  .t5 .campus{color:#a8461f;}
+  .t5 .dept{color:#6b7a3a;}
+  .t5 .ribbon{background:#6b7a3a;}
+  .t5 .name{color:#a8461f;}
+  .t5 .label{color:#6b7a3a;}
+  .t5 .value{color:#3d2718;}
+  .t5 .logo-circle{border-color:#efe2ce;}
+  .t5 .photo{border-color:#f9f2e8; box-shadow:0 3px 10px rgba(168,70,31,0.28);}
+  .t5 .footer-strip span:nth-child(1){background:#a8461f;}
+  .t5 .footer-strip span:nth-child(2){background:#6b7a3a;}
+  .t5 .footer-strip span:nth-child(3){background:#c9903f;}
+
+</style>
+</head>
+<body>
+
+<!-- CARD 1 — Theme "Verdigris Ledger" -->
+<div class="card t1">
+  <div class="card-top"></div>
+  <div class="header">
+    <p class="uni">Sindh Agriculture</p>
+    <p class="campus">Tando Jam Campus</p>
+    <p class="dept">Information Technology Center</p>
+    <div class="logos">
+      <div class="logo-circle"><img src="./logo.png" alt="university logo"></div>
+      <div class="logo-circle"><img src="./ITC.jpg" alt="department logo"></div>
+    </div>
+  </div>
+  <div class="ribbon">Student Identity Card</div>
+  <div class="body">
+    <div class="photo-wrap"><img class="photo" src="./haris.jpeg" alt="student photo"></div>
+    <div class="info">
+      <p class="name">MUHAMMAD HARIS</p>
+      <div class="grid2">
+        <div class="row"><p class="label">Father's Name</p><p class="value">MUHAMMAD HASHIM</p></div>
+        <div class="row"><p class="label">Registration No.</p><p class="value">2K24-IT-146</p></div>
+        <div class="row"><p class="label">CNIC No.</p><p class="value">00000-0000001-0</p></div>
+        <div class="row"><p class="label">Department</p><p class="value">Information Technology Center</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-strip"><span></span><span></span><span></span></div>
+</div>
+
+<!-- CARD 2 — Theme "Tidal Ink" -->
+<div class="card t2">
+  <div class="card-top"></div>
+  <div class="header">
+    <p class="uni">Sindh Agriculture</p>
+    <p class="campus">Tando Jam Campus</p>
+    <p class="dept">Information Technology Center</p>
+    <div class="logos">
+      <div class="logo-circle"><img src="./logo.png" alt="university logo"></div>
+      <div class="logo-circle"><img src="./ITC.jpg" alt="department logo"></div>
+    </div>
+  </div>
+  <div class="ribbon">Student Identity Card</div>
+  <div class="body">
+    <div class="photo-wrap"><img class="photo" src="./huzaifa.jpeg" alt="student photo"></div>
+    <div class="info">
+      <p class="name">MUHAMMAD HUZAIFA</p>
+      <div class="grid2">
+        <div class="row"><p class="label">Father's Name</p><p class="value">TARIQ MEHMOOD</p></div>
+        <div class="row"><p class="label">Registration No.</p><p class="value">2K24-IT-140</p></div>
+        <div class="row"><p class="label">CNIC No.</p><p class="value">00000-0000002-0</p></div>
+        <div class="row"><p class="label">Department</p><p class="value">Information Technology Center</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-strip"><span></span><span></span><span></span></div>
+</div>
+
+<!-- CARD 3 — Theme "Circuit Slate" -->
+<div class="card t3">
+  <div class="card-top"></div>
+  <div class="header">
+    <p class="uni">Sindh Agriculture</p>
+    <p class="campus">Tando Jam Campus</p>
+    <p class="dept">Information Technology Center</p>
+    <div class="logos">
+      <div class="logo-circle"><img src="./logo.png" alt="university logo"></div>
+      <div class="logo-circle"><img src="./ITC.jpg" alt="department logo"></div>
+    </div>
+  </div>
+  <div class="ribbon">Student Identity Card</div>
+  <div class="body">
+    <div class="photo-wrap"><img class="photo" src="./mudassir.jpeg" alt="student photo"></div>
+    <div class="info">
+      <p class="name">MUDASSIR ALI</p>
+      <div class="grid2">
+        <div class="row"><p class="label">Father's Name</p><p class="value">NAVEED IQBAL</p></div>
+        <div class="row"><p class="label">Registration No.</p><p class="value">2K24-IT-123</p></div>
+        <div class="row"><p class="label">CNIC No.</p><p class="value">00000-0000003-0</p></div>
+        <div class="row"><p class="label">Department</p><p class="value">Information Technology Center</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-strip"><span></span><span></span><span></span></div>
+</div>
+
+<!-- CARD 4 — Theme "Orchid Folio" -->
+<div class="card t4">
+  <div class="card-top"></div>
+  <div class="header">
+    <p class="uni">Sindh Agriculture</p>
+    <p class="campus">Tando Jam Campus</p>
+    <p class="dept">Information Technology Center</p>
+    <div class="logos">
+      <div class="logo-circle"><img src="./logo.png" alt="university logo"></div>
+      <div class="logo-circle"><img src="./ITC.jpg" alt="department logo"></div>
+    </div>
+  </div>
+  <div class="ribbon">Student Identity Card</div>
+  <div class="body">
+    <div class="photo-wrap"><img class="photo" src="./salam.jpeg" alt="student photo"></div>
+    <div class="info">
+      <p class="name">ABDUL SALAM</p>
+      <div class="grid2">
+        <div class="row"><p class="label">Father's Name</p><p class="value">KHALID MAHMOOD</p></div>
+        <div class="row"><p class="label">Registration No.</p><p class="value">2K24-IT-06</p></div>
+        <div class="row"><p class="label">CNIC No.</p><p class="value">00000-0000004-0</p></div>
+        <div class="row"><p class="label">Department</p><p class="value">Information Technology Center</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-strip"><span></span><span></span><span></span></div>
+</div>
+
+<!-- CARD 5 — Theme "Harvest Clay" -->
+<div class="card t5">
+  <div class="card-top"></div>
+  <div class="header">
+    <p class="uni">Sindh Agriculture</p>
+    <p class="campus">Tando Jam Campus</p>
+    <p class="dept">Information Technology Center</p>
+    <div class="logos">
+      <div class="logo-circle"><img src="./logo.png" alt="university logo"></div>
+      <div class="logo-circle"><img src="./ITC.jpg" alt="department logo"></div>
+    </div>
+  </div>
+  <div class="ribbon">Student Identity Card</div>
+  <div class="body">
+    <div class="photo-wrap"><img class="photo" src="./WhatsApp Image 2026-08-16 at 5.36.18 PM.jpeg" alt="student photo"></div>
+    <div class="info">
+      <p class="name">MUHAMMAD RASHID</p>
+      <div class="grid2">
+        <div class="row"><p class="label">Father's Name</p><p class="value">FAROOQ AHMED</p></div>
+        <div class="row"><p class="label">Registration No.</p><p class="value">2K24-IT-112</p></div>
+        <div class="row"><p class="label">CNIC No.</p><p class="value">00000-0000005-0</p></div>
+        <div class="row"><p class="label">Department</p><p class="value">Information Technology Center</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-strip"><span></span><span></span><span></span></div>
+</div>
+
+</body>
+</html>

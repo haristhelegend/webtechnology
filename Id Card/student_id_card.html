@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student ID Cards</title>
+<style>
+  :root{
+    --navy:#0b3d91;
+    --maroon:#7a1024;
+    --gold:#d4a017;
+    --paper:#fdfdfb;
+    --ink:#1a1a1a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    padding:40px 20px;
+    background:#e7e3da;
+    font-family:'Segoe UI', Arial, sans-serif;
+    display:flex;
+    flex-wrap:wrap;
+    gap:36px;
+    justify-content:center;
+  }
+  .card{
+    width:400px;
+    background:var(--paper);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 8px 24px rgba(0,0,0,0.25);
+    position:relative;
+  }
+  .card-top{
+    height:34px;
+  }
+  .header{
+    padding:10px 16px 6px;
+    text-align:center;
+  }
+  .header .uni{
+    font-weight:800;
+    font-size:15px;
+    letter-spacing:0.5px;
+    margin:0;
+    text-transform:uppercase;
+  }
+  .header .campus{
+    font-weight:700;
+    font-size:17px;
+    margin:2px 0;
+  }
+  .header .dept{
+    font-style:italic;
+    font-weight:600;
+    font-size:14px;
+    margin:0;
+  }
+  .ribbon{
+    text-align:center;
+    font-weight:800;
+    letter-spacing:1px;
+    font-size:15px;
+    padding:6px 0;
+    color:#fff;
+  }
+  .logos{
+    position:absolute;
+    top:53px;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    padding:0 12px;
+    pointer-events:none;
+  }
+  .logo-circle{
+    width:52px;height:52px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:9px;font-weight:700;color:#fff;text-align:center;
+    border:2px solid #fff;
+    box-shadow:0 0 0 1px rgba(0,0,0,0.15);
+    overflow:hidden;
+
+  }
+  .logo-circle img{
+    width:100%;
+    height:82%;
+    object-fit:cover;
+    border-radius:50%;
+  }
+  .body{
+    display:flex;
+    padding:16px;
+    gap:14px;
+  }
+  .photo{
+    width:120px;
+    height:150px;
+    border-radius:6px;
+    object-fit:cover;
+    flex-shrink:0;
+    border:1px solid #ccc;
+  }
+  .info{
+    flex:1;
+  }
+  .name{
+    font-size:20px;
+    font-weight:800;
+    margin:0 0 8px;
+    letter-spacing:0.5px;
+  }
+  .row{
+    margin-bottom:8px;
+  }
+  .label{
+    font-size:11px;
+    font-weight:700;
+    text-transform:uppercase;
+    margin:0;
+  }
+  .value{
+    font-size:14px;
+    font-weight:700;
+    color:var(--ink);
+    margin:1px 0 0;
+  }
+  .grid2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px 10px;
+  }
+  .footer-strip{
+    height:8px;
+  }
+
+  /* ---- Card 1: Sindh Agriculture style (navy/maroon/gold) ---- */
+  .c1 .card-top{background:linear-gradient(90deg,var(--navy),#1a5cc4);}
+  .c1 .campus{color:var(--maroon);}
+  .c1 .uni, .c1 .dept{color:var(--ink);}
+  .c1 .ribbon{background:linear-gradient(90deg,var(--maroon),#a3324a);}
+  .c1 .name{color:#c0142c;}
+  .c1 .label{color:#b3141f;}
+  .c1 .logo-circle:nth-child(1){background:#1c6b3a;}
+  .c1 .logo-circle:nth-child(2){background:#0b3d91;}
+  .c1 .footer-strip{background:var(--gold);}
+
+  /* ---- Card 2: Coastal Marine University (teal/coral) ---- */
+  .c2 .card-top{background:linear-gradient(90deg,#00707a,#00a8a8);}
+  .c2 .campus{color:#00707a;}
+  .c2 .uni,.c2 .dept{color:var(--ink);}
+  .c2 .ribbon{background:linear-gradient(90deg,#ff6b4a,#ff9466);}
+  .c2 .name{color:#00707a;}
+  .c2 .label{color:#e05a3c;}
+  .c2 .logo-circle:nth-child(1){background:#005f66;}
+  .c2 .logo-circle:nth-child(2){background:#ff6b4a;}
+  .c2 .footer-strip{background:#ffb400;}
+
+  /* ---- Card 3: Northfield Institute of Technology (charcoal/electric blue) ---- */
+  .c3{background:#161616;}
+  .c3 .card-top{background:linear-gradient(90deg,#1f6feb,#54aeff);}
+  .c3 .campus{color:#54aeff;}
+  .c3 .uni,.c3 .dept{color:#e6e6e6;}
+  .c3 .ribbon{background:#1f6feb;}
+  .c3 .name{color:#54aeff;}
+  .c3 .label{color:#8ab4f8;}
+  .c3 .value{color:#f0f0f0;}
+  .c3 .logo-circle:nth-child(1){background:#1f6feb;}
+  .c3 .logo-circle:nth-child(2){background:#333;}
+  .c3 .footer-strip{background:#54aeff;}
+
+  /* ---- Card 4: Rosewood College of Arts (plum/blush) ---- */
+  .c4 .card-top{background:linear-gradient(90deg,#5b2a5e,#8a4a8f);}
+  .c4 .campus{color:#5b2a5e;}
+  .c4 .uni,.c4 .dept{color:var(--ink);}
+  .c4 .ribbon{background:linear-gradient(90deg,#c98ac9,#8a4a8f);}
+  .c4 .name{color:#7a3a7f;}
+  .c4 .label{color:#9c5aa0;}
+  .c4 .logo-circle:nth-child(1){background:#5b2a5e;}
+  .c4 .logo-circle:nth-child(2){background:#c98ac9;}
+  .c4 .footer-strip{background:#e0b3e3;}
+
+  /* ---- Card 5: Green Valley Polytechnic (forest/mustard) ---- */
+  .c5 .card-top{background:linear-gradient(90deg,#1f5c3f,#3f8f63);}
+  .c5 .campus{color:#1f5c3f;}
+  .c5 .uni,.c5 .dept{color:var(--ink);}
+  .c5 .ribbon{background:linear-gradient(90deg,#c98a1f,#e0a53f);}
+  .c5 .name{color:#1f5c3f;}
+  .c5 .label{color:#c98a1f;}
+  .c5 .logo-circle:nth-child(1){background:#1f5c3f;}
+  .c5 .logo-circle:nth-child(2){background:#c98a1f;}
+  .c5 .footer-strip{background:#3f8f63;}
+</style>
+</head>
+<body>
+
+<!-- CARD 1 -->
+<div class="card c1">
+  <div class="card-top"></div>
+  <div class="header">
+    <p class="uni">Sindh Agriculture</p>
+    <p class="campus">Tando Jam CAMPUS</p>
+    <p class="dept">Information Technology Center</p>
+  </div>
+  <div class="ribbon">STUDENT IDENTITY CARD</div>
+  <div class="logos">
+  <div class="logo-circle">
+    <img src="./logo.png" alt="university logo">
+  </div>
+  <div class="logo-circle">
+    <img src="./ITC.jpg" alt="department logo">
+  </div>
+</div>
+  <div class="body">
+    <img class="photo" src="./haris.jpeg" alt="student photo">
+    <div class="info">
+      <p class="name">MUHAMMAD HARIS</p>
+      <div class="grid2">
+        <div class="row">
+          <p class="label">Father's Name</p>
+          <p class="value">MUHAMMAD HASHIM</p>
+        </div>
+        <div class="row">
+          <p class="label">Registration No.</p>
+          <p class="value">2K24-IT-146</p>
+        </div>
+        <div class="row">
+          <p class="label">CNIC No.</p>
+          <p class="value">41701-0765885-3</p>
+        </div>
+        <div class="row">
+          <p class="label">Department</p>
+          <p class="value">Information Technology Center</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-strip"></div>
+</div>
+
+<!-- CARD 2 -->
+<div class="card c2">
+  <div class="card-top"></div>
+  <div class="header">
+    <p class="uni">Sindh Agriculture</p>
+    <p class="campus">Tando Jam CAMPUS</p>
+    <p class="dept">Information Technology Center</p>
+  </div>
+  <div class="ribbon">STUDENT IDENTITY CARD</div>
+  <div class="logos">
+  <div class="logo-circle">
+    <img src="./logo.png" alt="university logo">
+  </div>
+  <div class="logo-circle">
+    <img src="./ITC.jpg" alt="department logo">
+  </div>
+</div>
+  <div class="body">
+    <img class="photo" src="./huzaifa.jpeg" alt="student photo">
+    <div class="info">
+      <p class="name">MUHAMMAD HUZAIFA</p>
+      <div class="grid2">
+        <div class="row">
+          <p class="label">Father's Name</p>
+          <p class="value">Tariq Mehmood</p>
+        </div>
+        <div class="row">
+          <p class="label">Registration No.</p>
+          <p class="value">2K24-IT-140</p>
+        </div>
+        <div class="row">
+          <p class="label">CNIC No.</p>
+          <p class="value">42201-7654321-9</p>
+        </div>
+        <div class="row">
+          <p class="label">Department</p>
+          <p class="value">Information Technology Center</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-strip"></div>
+</div>
+
+<!-- CARD 3 -->
+<div class="card c3">
+  <div class="card-top"></div>
+  <div class="header">
+    <p class="uni">Sindh Agriculture</p>
+    <p class="campus">Tando Jam CAMPUS</p>
+    <p class="dept">Information Technology Center</p>
+  </div>
+  <div class="ribbon">STUDENT IDENTITY CARD</div>
+  <div class="logos">
+  <div class="logo-circle">
+    <img src="./logo.png" alt="university logo">
+  </div>
+  <div class="logo-circle">
+    <img src="./ITC.jpg" alt="department logo">
+  </div>
+</div>
+  <div class="body">
+    <img class="photo" src="./mudassir.jpeg" alt="student photo">
+    <div class="info">
+      <p class="name">MUDASSIR ALI</p>
+      <div class="grid2">
+        <div class="row">
+          <p class="label">Father's Name</p>
+          <p class="value">Naveed Iqbal</p>
+        </div>
+        <div class="row">
+          <p class="label">Registration No.</p>
+          <p class="value">2K24-IT-123</p>
+        </div>
+        <div class="row">
+          <p class="label">CNIC No.</p>
+          <p class="value">35202-9988776-3</p>
+        </div>
+        <div class="row">
+          <p class="label">Department</p>
+          <p class="value">Information Technology Center</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-strip"></div>
+</div>
+
+<!-- CARD 4 -->
+<div class="card c4">
+  <div class="card-top"></div>
+  <div class="header">
+    <p class="uni">Sindh Agriculture</p>
+    <p class="campus">Tando Jam CAMPUS</p>
+    <p class="dept">Information Technology Center</p>
+  </div>
+  <div class="ribbon">STUDENT IDENTITY CARD</div>
+  <div class="logos">
+  <div class="logo-circle">
+    <img src="./logo.png" alt="university logo">
+  </div>
+  <div class="logo-circle">
+    <img src="./ITC.jpg" alt="department logo">
+  </div>
+</div>
+  <div class="body">
+    <img class="photo" src="./salam.jpeg" alt="student photo">
+    <div class="info">
+      <p class="name">ABDUL SALAM</p>
+      <div class="grid2">
+        <div class="row">
+          <p class="label">Father's Name</p>
+          <p class="value">Khalid Mahmood</p>
+        </div>
+        <div class="row">
+          <p class="label">Registration No.</p>
+          <p class="value">2K24-IT-06</p>
+        </div>
+        <div class="row">
+          <p class="label">CNIC No.</p>
+          <p class="value">61101-4455667-2</p>
+        </div>
+        <div class="row">
+          <p class="label">Department</p>
+          <p class="value">Information Technology Center</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-strip"></div>
+</div>
+
+<!-- CARD 5 -->
+<div class="card c5">
+  <div class="card-top"></div>
+  <div class="header">
+    <p class="uni">Sindh Agriculture</p>
+    <p class="campus">Tando Jam CAMPUS</p>
+    <p class="dept">Information Technology Center</p>
+  </div>
+  <div class="ribbon">STUDENT IDENTITY CARD</div>
+  <div class="logos">
+  <div class="logo-circle">
+    <img src="./logo.png" alt="university logo">
+  </div>
+  <div class="logo-circle">
+    <img src="./ITC.jpg" alt="department logo">
+  </div>
+</div>
+  <div class="body">
+    <img class="photo" src="./WhatsApp Image 2026-08-16 at 5.36.18 PM.jpeg" alt="student photo">
+    <div class="info">
+      <p class="name">MUHAMMAD RASHID </p>
+      <div class="grid2">
+        <div class="row">
+          <p class="label">Father's Name</p>
+          <p class="value">Farooq Ahmed</p>
+        </div>
+        <div class="row">
+          <p class="label">Registration No.</p>
+          <p class="value">2K24-IT-112</p>
+        </div>
+        <div class="row">
+          <p class="label">CNIC No.</p>
+          <p class="value">36302-1122334-7</p>
+        </div>
+        <div class="row">
+          <p class="label">Department</p>
+          <p class="value">Information Technology Center</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-strip"></div>
+</div>
+
+</body>
+</html>
